@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>2027 퇴직금 계산기</title>
+<meta name="description" content="입사일, 마지막 근무일, 월급을 넣으면 세전 퇴직금을 바로 계산해요. 상여금, 연차수당, 통상임금 비교까지 반영하는 퇴직금 계산기예요.">
+<meta property="og:title" content="2027 퇴직금 계산기"><meta property="og:description" content="입사일, 마지막 근무일, 월급을 넣으면 세전 퇴직금을 바로 계산해요. 상여금, 연차수당, 통상임금 비교까지 반영하는 퇴직금 계산기예요."><meta property="og:type" content="website"><meta property="og:url" content="https://running-squirrel.github.io/salary-2027/severance.html">
+<link rel="canonical" href="https://running-squirrel.github.io/salary-2027/severance.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<nav aria-label="계산기"><div><a href="./">연봉 실수령액</a><a href="holiday.html">주휴수당</a><a href="severance.html" aria-current=page>퇴직금</a></div></nav>
+<main>
+<section class="band"><div class="in"><h1>2027 퇴직금 계산기</h1><div class="tool"><form id="form">
+<div class="two"><div class="f"><label for="join">입사일</label><input id="join" type="date" value="2024-01-02"></div><div class="f"><label for="last">마지막 근무일</label><input id="last" type="date" value="2027-01-31"></div></div>
+<div class="f"><label for="pay">최근 3개월 평균 월급 (세전)</label><div class="amt"><input id="pay" inputmode="numeric" autocomplete="off" value="3,000,000"><span>원</span></div></div>
+<div class="f"><label for="bonus">최근 1년 상여금 합계</label><div class="amt"><input id="bonus" inputmode="numeric" autocomplete="off" value="0"><span>원</span></div></div>
+<div class="f"><label for="leave">최근 1년 연차수당</label><div class="amt"><input id="leave" inputmode="numeric" autocomplete="off" value="0"><span>원</span></div></div>
+<div class="f"><label for="ord">월 통상임금 (선택, 주 40시간 근무일 때)</label><div class="amt"><input id="ord" inputmode="numeric" autocomplete="off" placeholder="모르면 비워 두세요"><span>원</span></div></div>
+<div class="f"><label for="wk">일주일 근무시간</label><select id="wk"><option value="1">15시간 이상</option><option value="0">15시간 미만</option></select></div></form>
+<div class="slip" aria-live="polite"><div>예상 퇴직금 (세전)</div><div class="net" id="net"></div><div id="rows"></div><p id="msg"></p></div></div>
+<p>화면의 날짜와 금액은 예시예요. 내 정보로 바꿔 주세요. 입력한 내용은 저장되거나 전송되지 않아요.</p></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>근무 기간별 퇴직금</h2><p style="margin-top:0">위에 넣은 급여로 계산한 어림값이에요. (단위: 원)</p><table><thead><tr><th>근무 기간</th><th>세전 퇴직금</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section class="band src"><div class="in"><h2>퇴직금을 받는 조건</h2><ul>
+<li>같은 회사에서 1년 이상 계속 일했어야 해요.</li>
+<li>4주 평균으로 일주일에 15시간 이상 일하기로 약속했어야 해요. <a href="https://law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EC%9E%90%ED%87%B4%EC%A7%81%EA%B8%89%EC%97%AC%EB%B3%B4%EC%9E%A5%EB%B2%95/">근로자퇴직급여 보장법 제4조</a></li>
+<li>퇴직금을 청구할 권리는 3년이 지나면 사라져요. (같은 법 제10조)</li></ul>
+<h2>계산 근거</h2><ul>
+<li>퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365 (같은 법 제8조)</li>
+<li>1일 평균임금 = 퇴직 전 3개월 임금 ÷ 그 기간의 날짜 수. 상여금과 연차수당은 12분의 3만 더해요.</li>
+<li>평균임금이 통상임금보다 적으면 통상임금으로 계산해요. (근로기준법 제2조)</li>
+<li>고용노동부 계산 예제(재직 1,080일, 퇴직금 7,868,434원)와 결과가 같아요.</li></ul>
+<h2>실제 금액과 다를 수 있는 경우</h2><ul>
+<li>퇴직소득세를 떼기 전 금액이에요.</li>
+<li>확정기여형(DC) 퇴직연금은 적립금과 운용 수익으로 정해져서 이 계산과 달라요.</li>
+<li>퇴직 전 3개월에 휴직이나 수습 기간이 있으면 평균임금 계산이 달라져요.</li>
+<li>1년 미만 근무자에게도 퇴직금을 주자는 법안이 2026년 12월 15일에 발의됐어요. 아직 시행된 법이 아니라 반영하지 않았어요.</li></ul>
+<p>기준일 2026년 12월 30일. 참고용 계산이며 노무·세무 자문이 아니에요.</p></div></section></main>
+<script src="calc.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),w=x=>Math.round(x).toLocaleString('ko-KR'),num=i=>+$(i).value.replace(/[^\d.]/g,'')||0;
+const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`;
+const comma=i=>$(i).addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,10);e.target.value=d?w(+d):''});
+
+['pay','bonus','leave','ord'].forEach(comma);
+function draw(){
+  const o={join:$('join').value,last:$('last').value,pay3:num('pay')*3,bonus:num('bonus'),leave:num('leave'),ordinary:num('ord')},m=$('msg');
+  m.className='low';$('tb').innerHTML='';
+  if(!o.join||!o.last||o.last<o.join){$('net').textContent='-';$('rows').innerHTML='';m.textContent='입사일과 마지막 근무일을 확인해 주세요.';return}
+  const r=severance(o),wk=$('wk').value==='1',t=wk?r.total:0;
+  $('net').textContent=w(t)+'원';
+  $('rows').innerHTML=row('재직일수',w(r.days)+'일')+row('퇴직 전 3개월',r.span+'일')+row('1일 평균임금',w(r.avg)+'원')+(o.ordinary?row('1일 통상임금',w(r.ord)+'원'):'')+row('30일분 임금',w(r.used*30)+'원');
+  m.textContent=!wk?'주 15시간 미만이면 법정 퇴직금이 없어요.':!r.ok?'1년 미만으로 일하면 법정 퇴직금이 없어요.':'';
+  if(!m.textContent&&r.byOrd){m.className='';m.textContent='통상임금이 평균임금보다 많아서 통상임금으로 계산했어요.'}
+  if(wk)$('tb').innerHTML=[1,2,3,5,7,10,15,20].map(y=>`<tr><td>${y}년</td><td>${w(r.used*30*y)}</td></tr>`).join('');
+}
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',draw);draw();
+}
+</script>
+</body></html>
